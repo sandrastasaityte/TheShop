@@ -1,30 +1,29 @@
-// server.js
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import cors from "cors";
+import paymentRoute from "./routes/paymentRoute.js";
 
-// ✅ load dotenv BEFORE using process.env
 dotenv.config();
-
-console.log("MONGO_URI:", process.env.MONGO_URI); // should print your encoded URI
 
 const app = express();
 app.use(express.json());
+app.use(cors());
+
+console.log("MONGO_URI:", process.env.MONGO_URI);
 
 // Connect to MongoDB Atlas
-const mongoUri = process.env.MONGO_URI;
-
-if (!mongoUri) {
-  console.error("❌ MONGO_URI is not defined. Check your .env file!");
-  process.exit(1); // stop server
+if (!process.env.MONGO_URI) {
+  console.error("❌ MONGO_URI is missing in .env!");
+  process.exit(1);
 }
 
-mongoose.connect(mongoUri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.error("❌ MongoDB Error:", err.message));
+
+// Routes
+app.use("/api/payment", paymentRoute);
 
 app.get("/", (req, res) => {
   res.send("Backend is running...");

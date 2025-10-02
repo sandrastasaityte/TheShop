@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import './Navbar.css';
+import { CartContext } from '../Cart/CartContext';
 
-const Navbar = () => {
+const Navbar = ({ onCartClick }) => {
   const [openDropdown, setOpenDropdown] = useState(null);
+  const { cartItems } = useContext(CartContext);
 
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
@@ -98,9 +100,15 @@ const Navbar = () => {
                     </form>
                   </li>
                   <li>
-                    <a href="#"><span className="item-floating">0</span><i className="ri-shopping-bag-line"></i></a>
+                    {/* CART ICON */}
+                    <button 
+                      onClick={onCartClick} 
+                      style={{ background: "none", border: "none", cursor: "pointer" }}
+                    >
+                      <span className="item-floating">{cartItems.length}</span>
+                      <i className="ri-shopping-bag-line"></i>
+                    </button>
                   </li>
-                  
                 </ul>
               </div>
             </div>
