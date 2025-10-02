@@ -1,0 +1,93 @@
+.new-arrival {
+  padding: 20px 0;
+}
+
+.new-arrival .title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.products-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.new-arrival-product {
+  flex: 1 1 calc(33.33% - 20px); /* 3 items per row */
+  text-align: center;
+  position: relative;
+}
+
+.new-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.new-image-container img {
+  width: 100%;
+  display: block;
+  transition: 0.3s ease;
+}
+
+.new-image-container img.back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.new-image-container:hover img.back {
+  opacity: 1;
+}
+
+.new-discount-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: black;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.new-product-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+
+.new-product-actions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.new-product-actions li a {
+  color: black;
+  font-size: 18px;
+}
+
+.new-product-title {
+  margin: 10px 0 5px 0;
+  font-size: 20px;
+}
+
+.price {
+  font-size: 16px;
+}
+
+.price .before {
+  text-decoration: line-through;
+  margin-right: 5px;
+  color: gray;
+}
+
+.price .current {
+  font-weight: bold;
+}
+

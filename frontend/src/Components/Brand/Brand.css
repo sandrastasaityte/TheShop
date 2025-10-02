@@ -1,0 +1,66 @@
+/* Brand.css */
+
+.brand-container {
+  display: flex;
+  justify-content: space-between; /* Spread blocks evenly */
+  gap: 2rem; /* Space between blocks */
+  padding: 2rem 1rem;
+  flex-wrap: wrap; /* Stack on smaller screens */
+  font-family: Arial, sans-serif;
+}
+
+.list-block {
+  flex: 1 1 200px; /* Grow/shrink, minimum width 200px */
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.list-block h3.dot-little {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+  border-bottom: 2px solid #e63946;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.list-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-block li {
+  margin-bottom: 0.5rem;
+}
+
+.list-block li a {
+  text-decoration: none;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.list-block li a:hover {
+  color: #e63946;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .list-block {
+    width: 80%;
+    margin-bottom: 1.5rem;
+  }
+}.mega-content .links{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px,1fr));
+    gap:15px;
+
+}
+

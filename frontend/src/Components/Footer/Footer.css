@@ -1,0 +1,19 @@
+/* Footer.css */
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 80px;
+  background-color: #f5f5f5; /* light grey background */
+  padding: 30px 60px;
+  color: #333; /* dark text color */
+  font-family: Arial, sans-serif;
+}
+
+.footer-list-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-list-block .logo img {
+ 

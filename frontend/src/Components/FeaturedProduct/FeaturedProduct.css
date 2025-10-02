@@ -1,0 +1,151 @@
+.featured-products-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  flex-wrap: wrap;
+}
+
+.featured-product {
+  width: 300px; /* increased from 220px */
+  text-align: center;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.image-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-top: 100%; /* square ratio */
+}
+
+.image-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.image-container img.front {
+  opacity: 1;
+  z-index: 2;
+}
+
+.image-container img.back {
+  opacity: 0;
+  z-index: 1;
+}
+
+.image-container:hover img.front {
+  opacity: 0;
+}
+
+.image-container:hover img.back {
+  opacity: 1;
+}
+
+/* Product actions */
+/* Product action icons at the bottom inside image */
+.product-actions {
+  position: absolute;
+  bottom: 10px; /* distance from bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+}
+
+.image-container:hover .product-actions {
+  opacity: 1;
+}
+
+.product-actions ul {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.product-actions li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #333;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.product-actions li a:hover {
+  background-color: #e63946;
+  color: #fff;
+}
+
+
+.featured-product h2 {
+  font-size: 1.1rem;
+  margin: 0.8rem 0 0.5rem 0;
+  color: #333;
+}
+
+.featured-product p {
+  font-size: 1rem;
+  color: #555;
+}
+
+.featured-product .before {
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+  color: #999;
+}
+
+.featured-product .current {
+  font-weight: bold;
+  color: #e63946;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .featured-product {
+    width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-products-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .featured-product {
+    width: 80%;
+    margin-bottom: 2rem;
+  }
+}
+
+
+/* Discount badge on top-left corner of image */
+.discount-label {
+  position: absolute;
+  top: 10px;    /* distance from top */
+  left: 10px;   /* distance from left */
+  background-color: #e63946;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 5px 8px;
+  border-radius: 4px;
+  z-index: 4;
+}
+
