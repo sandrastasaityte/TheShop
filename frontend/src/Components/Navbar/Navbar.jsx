@@ -1,10 +1,9 @@
-import React, { useState, useContext } from 'react';
-import './Navbar.css';
-import { CartContext } from '../Cart/CartContext';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Navbar.css";
 
-const Navbar = ({ onCartClick }) => {
+const Navbar = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
-  const { cartItems } = useContext(CartContext);
 
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
@@ -19,73 +18,81 @@ const Navbar = ({ onCartClick }) => {
             {/* LEFT SIDE */}
             <div className="header-left">
               <div className="menu-bar">
-                <a href="#0" className="menu-trigger">
+                <button className="menu-trigger">
                   <i className="ri-menu-line"></i>
-                </a>
+                </button>
               </div>
               <div className="list-inline">
                 <ul>
-                  <li><a href="#"><i className="ri-user-line"></i></a></li>
-                  <li><a href="#"><span className="item-floating">7</span></a></li>
-                  <li><a href="#"><i className="ri-star-line"></i></a></li>
+                  <li><Link to="/account"><i className="ri-user-line"></i></Link></li>
+                  <li><Link to="/notifications"><span className="item-floating">7</span></Link></li>
+                  <li><Link to="/wishlist"><i className="ri-star-line"></i></Link></li>
                 </ul>
               </div>
             </div>
 
             {/* BRANDING */}
             <div className="branding">
-              <a href="#">The Shop</a>
+              <Link to="/">The Shop</Link>
             </div>
 
             {/* MAIN MENU */}
             <nav className="menu">
               <ul>
-                <li><a href="#"><span>Home</span></a></li>
+                <li><Link to="/"><span>Home</span></Link></li>
 
                 {/* Products Dropdown */}
                 <li
-                  className="dropdown"
-                  onMouseEnter={() => setOpenDropdown('products')}
+                  className={`dropdown ${openDropdown === "products" ? "open" : ""}`}
+                  onMouseEnter={() => setOpenDropdown("products")}
                   onMouseLeave={() => setOpenDropdown(null)}
+                  onClick={() => toggleDropdown("products")}
                 >
-                  <a href="#"><span>Products</span> <i className="ri-arrow-down-s-line"></i></a>
-                  {openDropdown === 'products' && (
-                    <ul className="sub-menu">
+                  <button className="dropdown-btn">
+                    Products <i className="ri-arrow-down-s-line"></i>
+                  </button>
+                  {openDropdown === "products" && (
+                    <ul className="sub-menu" role="menu">
                       <li className="nested">
-                        <a href="#">Clothing <i className="ri-arrow-right-s-line"></i></a>
+                        <button className="dropdown-btn">
+                          Clothing <i className="ri-arrow-right-s-line"></i>
+                        </button>
                         <ul className="nested-menu">
-                          <li><a href="#">T-Shirts</a></li>
-                          <li><a href="#">Sweaters</a></li>
-                          <li><a href="#">Jackets</a></li>
-                          <li><a href="#">Pants</a></li>
+                          <li><Link to="/products/tshirts">T-Shirts</Link></li>
+                          <li><Link to="/products/sweaters">Sweaters</Link></li>
+                          <li><Link to="/products/jackets">Jackets</Link></li>
+                          <li><Link to="/products/pants">Pants</Link></li>
                         </ul>
                       </li>
-                      <li><a href="#">Shoes</a></li>
-                      <li><a href="#">Accessories</a></li>
+                      <li><Link to="/products/shoes">Shoes</Link></li>
+                      <li><Link to="/products/accessories">Accessories</Link></li>
                     </ul>
                   )}
                 </li>
 
-                <li><a href="#"><span>Disc</span></a></li>
+                <li><Link to="/discounts"><span>Disc</span></Link></li>
 
                 {/* Special Dropdown */}
                 <li
-                  className="dropdown"
-                  onMouseEnter={() => setOpenDropdown('special')}
+                  className={`dropdown ${openDropdown === "special" ? "open" : ""}`}
+                  onMouseEnter={() => setOpenDropdown("special")}
                   onMouseLeave={() => setOpenDropdown(null)}
+                  onClick={() => toggleDropdown("special")}
                 >
-                  <a href="#"><span>Special</span> <i className="ri-arrow-down-s-line"></i></a>
-                  {openDropdown === 'special' && (
-                    <ul className="sub-menu">
-                      <li><a href="#">Dolce & Gabbana</a></li>
-                      <li><a href="#">Louis Vuitton</a></li>
-                      <li><a href="#">Versace</a></li>
-                      <li><a href="#">Dior</a></li>
+                  <button className="dropdown-btn">
+                    Special <i className="ri-arrow-down-s-line"></i>
+                  </button>
+                  {openDropdown === "special" && (
+                    <ul className="sub-menu" role="menu">
+                      <li><Link to="/brands/dolce-gabbana">Dolce & Gabbana</Link></li>
+                      <li><Link to="/brands/louis-vuitton">Louis Vuitton</Link></li>
+                      <li><Link to="/brands/versace">Versace</Link></li>
+                      <li><Link to="/brands/dior">Dior</Link></li>
                     </ul>
                   )}
                 </li>
 
-                <li><a href="#"><span>Sale</span></a></li>
+                <li><Link to="/sale"><span>Sale</span></Link></li>
               </ul>
             </nav>
 
@@ -100,12 +107,7 @@ const Navbar = ({ onCartClick }) => {
                     </form>
                   </li>
                   <li>
-                    {/* CART ICON */}
-                    <button 
-                      onClick={onCartClick} 
-                      style={{ background: "none", border: "none", cursor: "pointer" }}
-                    >
-                      <span className="item-floating">{cartItems.length}</span>
+                    <button className="cart-button">
                       <i className="ri-shopping-bag-line"></i>
                     </button>
                   </li>
