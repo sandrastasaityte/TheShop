@@ -1,4 +1,5 @@
-import React from 'react';
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 import Navbar from './Components/Navbar/Navbar';
 import Slider from './Components/Slider/Slider';
 import Banner from './Components/Banner/Banner';
@@ -9,21 +10,34 @@ import Sorter from './Components/Sorter/Sorter';
 import FeaturedProduct from './Components/FeaturedProduct/FeaturedProduct';
 import Voucher from './Components/Voucher/Voucher';
 import Footer from './Components/Footer/Footer';
+import Products from './Components/Products/Products';
+import Cart from "./Components/Cart/Cart";
+import Category from "./Components/Category/Category";
 
 function App() {
   return (
-    <div>
+    <>
       <Navbar />
-      <Slider />
-      <Banner />
-      <Popular />
-      <ProductGuide />
-      <NewArrival />
-      <Voucher />
-      <Sorter />
-      <FeaturedProduct />
+      <Routes>
+        <Route path="/products/:id" element={<Products />} />
+        <Route path="/cart" element={<Cart/>}/>
+        <Route path="/category" element={<Category/>}/>
+        <Route path="/" element={
+          <>
+            <Slider />
+            <ProductGuide />
+            <Banner />
+            <NewArrival />
+            <Popular />
+            <Voucher />
+            <Sorter />
+            <FeaturedProduct />
+        
+          </>
+        } />
+      </Routes>
       <Footer />
-    </div>
+    </>
   );
 }
 
