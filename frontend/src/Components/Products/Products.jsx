@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Products.css";
+import "../Products/Products.css";
 import { useCart } from "../Context/CartContext";
 
 // Demo images
@@ -52,7 +52,8 @@ const Products = () => {
   const [isWriteReviewOpen, setIsWriteReviewOpen] = useState(false);
   const [reviewRating, setReviewRating] = useState(0);
 
-  const { addToCart, toggleCart } = useCart();
+  // Prevent crash if useCart() is undefined
+  const { addToCart = () => {}, toggleCart = () => {} } = useCart() || {};
 
   const discountedPrice = (product.price * (1 - product.discount / 100)).toFixed(2);
 
@@ -155,15 +156,18 @@ const Products = () => {
 
           {/* Action Buttons */}
           <div className="product-action-buttons">
-            <button onClick={() => { addToCart({ ...product, quantity }); toggleCart(); className="add-to-cart"}}>
+            <button
+              className="add-to-cart"
+              onClick={() => {
+                addToCart({ ...product, quantity });
+                toggleCart();
+              }}
+            >
               Add to Cart
             </button>
             <button
-              onClick={() => {
-                addToCart({ ...product, quantity });
-                // Optionally open cart popup here
-              }}
               className="buy-now"
+              onClick={() => addToCart({ ...product, quantity })}
             >
               Buy Now
             </button>

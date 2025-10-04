@@ -734,4 +734,23 @@
   color: white;
   border-color: #e63946;
 }
+.product-popup-review,
+.popup-overlay,
+.product-share-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999; /* make sure it's on top */
+}
+
+.product-popup-review.active,
+.popup-overlay.active,
+.product-share-popup.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 

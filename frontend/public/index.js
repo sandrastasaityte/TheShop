@@ -1,7 +1,16 @@
-import React from 'react';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { BrowserRouter } from "react-router-dom";
+import { CartProvider } from "./Components/Context/CartContext"; // <-- correct path
 
-function App() {
-  return <h1>Hello, React is working!</h1>;
-}
-
-export default App;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <CartProvider>             {/* <-- Must wrap everything */}
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </CartProvider>
+  </React.StrictMode>
+);

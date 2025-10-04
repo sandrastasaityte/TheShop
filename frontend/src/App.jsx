@@ -13,6 +13,9 @@ import Footer from './Components/Footer/Footer';
 import Products from './Components/Products/Products';
 import Cart from "./Components/Cart/Cart";
 import Category from "./Components/Category/Category";
+import Checkout from "./Components/Checkout/Checkout";
+
+
 
 function App() {
   return (
@@ -22,6 +25,9 @@ function App() {
         <Route path="/products/:id" element={<Products />} />
         <Route path="/cart" element={<Cart/>}/>
         <Route path="/category" element={<Category/>}/>
+        <Route path="/home/products/:productName" element={<Category />} />
+        <Route path="/home/cart" element={<Checkout />} />
+
         <Route path="/" element={
           <>
             <Slider />
@@ -32,6 +38,7 @@ function App() {
             <Voucher />
             <Sorter />
             <FeaturedProduct />
+            
         
           </>
         } />
