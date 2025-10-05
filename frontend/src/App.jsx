@@ -11,9 +11,11 @@ import FeaturedProduct from './Components/FeaturedProduct/FeaturedProduct';
 import Voucher from './Components/Voucher/Voucher';
 import Footer from './Components/Footer/Footer';
 import Products from './Components/Products/Products';
-import Cart from "./Components/Cart/Cart";
-import Category from "./Components/Category/Category";
 import Checkout from "./Components/Checkout/Checkout";
+import Category from "./Components/Category/Category";
+import CartPage from "./Components/CartPage/CartPage";
+
+
 
 
 
@@ -23,10 +25,12 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/products/:id" element={<Products />} />
-        <Route path="/cart" element={<Cart/>}/>
+         <Route path="/checkout" element={<Checkout />} />  
         <Route path="/category" element={<Category/>}/>
         <Route path="/home/products/:productName" element={<Category />} />
-        <Route path="/home/cart" element={<Checkout />} />
+        <Route path="/cart" element={<CartPage />} />
+        
+        
 
         <Route path="/" element={
           <>

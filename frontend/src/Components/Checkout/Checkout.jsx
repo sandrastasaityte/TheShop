@@ -1,68 +1,140 @@
-import React from "react";
+// src/Components/Checkout/Checkout.jsx
+import React, { useState } from "react";
 import { useCart } from "../Context/CartContext";
 import "./Checkout.css";
+import product_01 from "../../assets/product_01.jpg";
+import StripeCheckout from "./StripeCheckout";
 
 const Checkout = () => {
-  const { cartItems, addToCart, removeFromCart, updateQuantity } = useCart();
+  const { cartItems, removeFromCart } = useCart();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    country: "",
+  });
 
-  // Handle increment/decrement
-  const incrementQuantity = (item) => {
-    updateQuantity(item.id, (item.quantity || 1) + 1);
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const decrementQuantity = (item) => {
-    updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1));
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Order placed:", { formData, cartItems });
+    alert("Thank you! Your order has been placed.");
+    // Here you can also clear the cart in context if desired
   };
 
-  // Calculate total safely
-  const cartTotal = cartItems.reduce(
-    (acc, item) => acc + (item.price || 0) * (item.quantity || 1),
+  const totalPrice = cartItems.reduce(
+    (acc, item) => acc + item.price * item.quantity,
     0
   );
 
   return (
-    <div className="checkout-container">
-      {/* Breadcrumb */}
-      <div className="checkout-breadcrumb">
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><span>Cart</span></li>
-        </ul>
-      </div>
-
-      <h1 className="checkout-title">Your Cart</h1>
-
+    <div className="checkout-page">
+      <h1>Checkout</h1>
       {cartItems.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <p className="empty-cart">Your cart is empty.</p>
       ) : (
-        <div className="checkout-content">
-          <ul className="checkout-items">
-            {cartItems.map((item) => (
-              <li key={item.id} className="checkout-item">
-                <div className="checkout-item-info">
+        <div className="checkout-container">
+          {/* Billing & Shipping Form */}
+          <form className="checkout-form" onSubmit={handleSubmit}>
+            <h2>Billing & Shipping Information</h2>
+            <label>
+              Name
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label>
+              Address
+              <input
+                type="text"
+                name="address"
+                value={formData.address}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label>
+              City
+              <input
+                type="text"
+                name="city"
+                value={formData.city}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label>
+              Postal Code
+              <input
+                type="text"
+                name="postalCode"
+                value={formData.postalCode}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label>
+              Country
+              <input
+                type="text"
+                name="country"
+                value={formData.country}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <button type="submit" className="place-order-btn">
+              Place Order
+            </button>
+          </form>
+
+          {/* Order Summary */}
+          <div className="order-summary">
+            <h2>Order Summary</h2>
+            <ul className="summary-list">
+              {cartItems.map((item) => (
+                <li key={item.id} className="summary-item">
                   <img
-                    src={item.images?.[0] || "/placeholder.png"}
-                    alt={item.name || "Product"}
+                    src={item.image || product_01}
+                    alt={item.name}
+                    className="summary-img"
                   />
-                  <span>{item.name || "Unnamed Product"}</span>
-                </div>
-
-                <div className="checkout-item-controls">
-                  <span>${item.price?.toFixed(2) || "0.00"}</span>
-                  <div className="quantity-controls">
-                    <button onClick={() => decrementQuantity(item)}>-</button>
-                    <span>{item.quantity || 1}</span>
-                    <button onClick={() => incrementQuantity(item)}>+</button>
+                  <div className="summary-info">
+                    <p>{item.name}</p>
+                    <p>
+                      {item.quantity} x ${item.price.toFixed(2)}
+                    </p>
                   </div>
-                  <span>${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</span>
-                  <button onClick={() => removeFromCart(item.id)}>Remove</button>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="checkout-total">
-            <h3>Total: ${cartTotal.toFixed(2)}</h3>
+                  <button
+                    className="remove-btn"
+                    onClick={() => removeFromCart(item.id)}
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <h3 className="total">Total: ${totalPrice.toFixed(2)}</h3>
+            <StripeCheckout amount={totalPrice} />
           </div>
         </div>
       )}

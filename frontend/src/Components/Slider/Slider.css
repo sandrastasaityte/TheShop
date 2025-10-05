@@ -1,104 +1,63 @@
-/* Slider container */
 .sliderbox {
   width: 100%;
+  height: 90vh;
+  position: relative;
   overflow: hidden;
-  position: relative;
 }
 
-/* Wrapper for sliding items */
-.sliderbox .wrap {
-  display: flex;
-}
-
-/* Each slide */
-.sliderbox .item {
-  min-width: 100%;
-  position: relative;
-}
-
-/* Image container */
-.sliderbox .image,
-.sliderbox .ob-cover {
+.slide-content {
   position: relative;
   width: 100%;
-  height: 60vh;
-  overflow: hidden;
+  height: 100%;
 }
 
-/* Images */
-.sliderbox .image img,
-.sliderbox .ob-cover img {
+.slide-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
-/* Title info container at bottom center */
-.sliderbox .title-info {
+/* Center info text */
+.slide-info {
   position: absolute;
-  bottom: 30px;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  color: white;
+  transform: translate(-50%, -50%);
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4); /* transparent overlay */
+  padding: 2rem;
+  border-radius: 12px;
 }
 
-/* Price circle */
-.sliderbox .title-info .price {
-  font-size: 24px;
-  width: 80px;
-  height: 80px;
-  background-color: black;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
+.slide-info .price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: block;
 }
 
-/* Title */
-.sliderbox h3 {
-  color: white;
-  font-size: 28px;
-  margin: 0;
+.slide-info .title {
+  font-size: 2.5rem;
+  margin: 1rem 0;
 }
 
-/* Button */
-.sliderbox .button a {
-  padding: 10px 20px;
-  border: 2px solid white;
-  color: white;
+.slide-info .discount {
+  font-size: 1.2rem;
+  color: #ffcc00;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.primary-btn {
+  padding: 0.8rem 1.5rem;
+  background: #0077cc;
+  color: #fff;
   text-decoration: none;
-  transition: 0.3s ease;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s;
 }
 
-.sliderbox .button a:hover {
-  border-color: black;
-  background-color: black;
-  color: white;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .sliderbox .ob-cover {
-    height: 250px;
-  }
-  .sliderbox h3 {
-    font-size: 18px;
-  }
-  .sliderbox .title-info .price {
-    width: 60px;
-    height: 60px;
-    font-size: 18px;
-  }
+.primary-btn:hover {
+  background: #005fa3;
 }
