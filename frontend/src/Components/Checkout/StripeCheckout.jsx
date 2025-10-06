@@ -1,10 +1,10 @@
-// src/Components/Checkout/StripeCheckout.jsx
+
 import React, { useEffect, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
-// Replace with your Stripe publishable key
-const stripePromise = loadStripe(process.env_STRIPE_PUBLIC_KEY);
+// ⚡ Initialize Stripe here with your publishable key
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY);
 
 const CheckoutForm = ({ amount }) => {
   const stripe = useStripe();
@@ -12,10 +12,10 @@ const CheckoutForm = ({ amount }) => {
   const [clientSecret, setClientSecret] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:4000/create-payment-intent", {
+    fetch("http://localhost:4000/api/payment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: Math.round(amount * 100) }), // convert to cents
+      body: JSON.stringify({ amount: Math.round(amount * 100), currency: "usd" }),
     })
       .then((res) => res.json())
       .then((data) => setClientSecret(data.clientSecret))

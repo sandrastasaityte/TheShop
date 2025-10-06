@@ -1,19 +1,27 @@
 // Navbar.jsx
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../Context/CartContext";
 import "./Navbar.css";
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const location = useLocation();
   const { cartItems } = useCart();
+
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [search, setSearch] = useState("");
 
   const handleDropdown = (menu) =>
     setOpenDropdown(openDropdown === menu ? null : menu);
 
   const isActive = (path) => location.pathname === path;
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (search.trim() !== "") navigate(`/home?search=${search}`);
+  };
 
   return (
     <nav className="navbar-menu">
@@ -108,8 +116,14 @@ const Navbar = () => {
         <div className="header-right">
           <ul className="list-inline">
             <li className="search">
-              <form>
-                <input type="search" placeholder="Search products" />
+              <form onSubmit={handleSearch} className="hidden">
+                <input
+                  type="search"
+                  placeholder="Search products"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  required
+                />
                 <button type="reset">
                   <i className="ri-close-line"></i>
                 </button>
@@ -124,10 +138,17 @@ const Navbar = () => {
               </Link>
             </li>
             <li>
-              <Link to="/account">
-                <i className="ri-user-line"></i>
+              <Link to="/login" className="login-button">
+                Login
               </Link>
             </li>
+            <li>
+              <Link to="/wishlist" className="wishlist-button">
+                <i className="ri-heart-line"></i>
+                {wishlistItems.length > 0 && <span>{wishlistItems.length}</span>}
+              </Link>
+            </li>
+
           </ul>
         </div>
       </div>

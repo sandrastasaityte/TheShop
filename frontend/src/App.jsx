@@ -14,9 +14,7 @@ import Products from './Components/Products/Products';
 import Checkout from "./Components/Checkout/Checkout";
 import Category from "./Components/Category/Category";
 import CartPage from "./Components/CartPage/CartPage";
-
-
-
+import StripeProvider from "./Components/Payments/StripeProvider";
 
 
 function App() {
@@ -28,10 +26,8 @@ function App() {
          <Route path="/checkout" element={<Checkout />} />  
         <Route path="/category" element={<Category/>}/>
         <Route path="/home/products/:productName" element={<Category />} />
+        <Route path="/checkout" element={<StripeProvider />} />
         <Route path="/cart" element={<CartPage />} />
-        
-        
-
         <Route path="/" element={
           <>
             <Slider />
@@ -42,8 +38,6 @@ function App() {
             <Voucher />
             <Sorter />
             <FeaturedProduct />
-            
-        
           </>
         } />
       </Routes>
