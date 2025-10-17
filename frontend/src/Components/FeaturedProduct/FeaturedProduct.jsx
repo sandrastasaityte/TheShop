@@ -55,6 +55,11 @@ const FeaturedProduct = () => {
             <span className="before">{product.before}</span>
             <span className="current">{product.current}</span>
           </p>
+          <div className="product-buttons">
+            <button className="add-to-cart-btn" onClick={() => addToCart({ ...product, quantity: 1, image: product.images[0] })}>
+              Add to Cart
+            </button>
+          </div>
         </div>
       ))}
     </div>

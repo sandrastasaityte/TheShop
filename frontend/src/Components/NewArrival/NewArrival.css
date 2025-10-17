@@ -91,3 +91,17 @@
   font-weight: bold;
 }
 
+.new-add-to-cart-btn {
+  background-color: #1e90ff;
+  color: #fff;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.new-add-to-cart-btn:hover {
+  background-color: #1c86ee;
+}

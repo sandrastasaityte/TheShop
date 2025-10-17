@@ -1,156 +1,79 @@
-// Navbar.jsx
+// src/Components/Navbar/Navbar.jsx
 import React, { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useCart } from "../Context/CartContext";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { cartItems } = useCart();
+  const [openMenu, setOpenMenu] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const [openDropdown, setOpenDropdown] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [search, setSearch] = useState("");
-
-  const handleDropdown = (menu) =>
-    setOpenDropdown(openDropdown === menu ? null : menu);
-
-  const isActive = (path) => location.pathname === path;
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (search.trim() !== "") navigate(`/home?search=${search}`);
+  const handleDropdown = (menu) => {
+    setOpenMenu(openMenu === menu ? null : menu);
   };
 
   return (
-    <nav className="navbar-menu">
-      <div className="wrap">
-        {/* Branding */}
-        <div className="branding">
-          <Link to="/">The Shop</Link>
-        </div>
+    <nav className="navbar">
+      <div className="navbar-left">
+        <Link to="/" className="logo">
+          🛍️ The Shop
+        </Link>
+      </div>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          className="menu-trigger"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          <i className="ri-menu-line"></i>
-        </button>
-
-        {/* Main Menu */}
-        <ul className={`menu ${mobileMenuOpen ? "open" : ""}`}>
-          <li className={isActive("/") ? "active" : ""}>
+      <div className={`navbar-center ${menuOpen ? "active" : ""}`}>
+        <ul className="navbar-menu">
+          <li>
             <Link to="/">Home</Link>
           </li>
 
-          {/* Products Dropdown */}
-          <li className={`dropdown ${openDropdown === "products" ? "open" : ""}`}>
-            <button
-              className="dropdown-btn"
-              onClick={() => handleDropdown("products")}
-            >
-              Products <i className="ri-arrow-down-s-line"></i>
+          <li className="dropdown">
+            <button onClick={() => handleDropdown("products")}>
+              Products
             </button>
-            <ul className="sub-menu">
-              <li className={`nested ${openDropdown === "clothing" ? "open" : ""}`}>
-                <button
-                  className="dropdown-btn"
-                  onClick={() => handleDropdown("clothing")}
-                >
-                  Clothing <i className="ri-arrow-right-s-line"></i>
-                </button>
-                <ul className="nested-menu">
-                  <li className={isActive("/products/tshirts") ? "active" : ""}>
-                    <Link to="/products/tshirts">T-Shirts</Link>
-                  </li>
-                  <li className={isActive("/products/sweaters") ? "active" : ""}>
-                    <Link to="/products/sweaters">Sweaters</Link>
-                  </li>
-                </ul>
-              </li>
-              <li className={isActive("/products/shoes") ? "active" : ""}>
-                <Link to="/products/shoes">Shoes</Link>
-              </li>
-              <li className={isActive("/products/accessories") ? "active" : ""}>
-                <Link to="/products/accessories">Accessories</Link>
-              </li>
-            </ul>
+            {openMenu === "products" && (
+              <ul className="dropdown-menu">
+                <li><Link to="/products/tshirts">T-Shirts</Link></li>
+                <li><Link to="/products/sweaters">Sweaters</Link></li>
+                <li><Link to="/products/shoes">Shoes</Link></li>
+                <li><Link to="/products/accessories">Accessories</Link></li>
+              </ul>
+            )}
           </li>
 
-          <li className={isActive("/discounts") ? "active" : ""}>
-            <Link to="/discounts">Discounts</Link>
-          </li>
-
-          {/* Special Dropdown */}
-          <li className={`dropdown ${openDropdown === "special" ? "open" : ""}`}>
-            <button
-              className="dropdown-btn"
-              onClick={() => handleDropdown("special")}
-            >
-              Special <i className="ri-arrow-down-s-line"></i>
-            </button>
-            <ul className="sub-menu">
-              <li className={isActive("/brands/dolce-gabbana") ? "active" : ""}>
-                <Link to="/brands/dolce-gabbana">Dolce & Gabbana</Link>
-              </li>
-              <li className={isActive("/brands/louis-vuitton") ? "active" : ""}>
-                <Link to="/brands/louis-vuitton">Louis Vuitton</Link>
-              </li>
-              <li className={isActive("/brands/versace") ? "active" : ""}>
-                <Link to="/brands/versace">Versace</Link>
-              </li>
-              <li className={isActive("/brands/dior") ? "active" : ""}>
-                <Link to="/brands/dior">Dior</Link>
-              </li>
-            </ul>
-          </li>
-
-          <li className={isActive("/sale") ? "active" : ""}>
+          <li>
             <Link to="/sale">Sale</Link>
           </li>
+
+          <li className="dropdown">
+            <button onClick={() => handleDropdown("brands")}>
+              Brands
+            </button>
+            {openMenu === "brands" && (
+              <ul className="dropdown-menu">
+                <li><Link to="/brands/dolce-gabbana">Dolce & Gabbana</Link></li>
+                <li><Link to="/brands/louis-vuitton">Louis Vuitton</Link></li>
+                <li><Link to="/brands/versace">Versace</Link></li>
+                <li><Link to="/brands/dior">Dior</Link></li>
+              </ul>
+            )}
+          </li>
+
+          <li>
+            <Link to="/about">About</Link>
+          </li>
+
+          <li>
+            <Link to="/contact">Contact</Link>
+          </li>
         </ul>
+      </div>
 
-        {/* Right Side Icons */}
-        <div className="header-right">
-          <ul className="list-inline">
-            <li className="search">
-              <form onSubmit={handleSearch} className="hidden">
-                <input
-                  type="search"
-                  placeholder="Search products"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  required
-                />
-                <button type="reset">
-                  <i className="ri-close-line"></i>
-                </button>
-              </form>
-            </li>
-            <li>
-              <Link to="/cart" className="cart-button">
-                <i className="ri-shopping-bag-line"></i>
-                {cartItems.length > 0 && (
-                  <span className="cart-badge">{cartItems.length}</span>
-                )}
-              </Link>
-            </li>
-            <li>
-              <Link to="/login" className="login-button">
-                Login
-              </Link>
-            </li>
-            <li>
-              <Link to="/wishlist" className="wishlist-button">
-                <i className="ri-heart-line"></i>
-                {wishlistItems.length > 0 && <span>{wishlistItems.length}</span>}
-              </Link>
-            </li>
-
-          </ul>
-        </div>
+      <div className="navbar-right">
+        <button>Cart</button>
+        <button>Wishlist</button>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
+          ☰
+        </button>
+        <Link to="/login" className="login-btn">Login</Link>
       </div>
     </nav>
   );

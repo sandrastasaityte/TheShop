@@ -1,26 +1,24 @@
-
 import React from "react";
-import { useWishlist } from "../Context/WishlistContext";
-import { Link } from "react-router-dom";
+import { useWishList } from "../Context/WishListContext";
 
-const Wishlist = () => {
-  const { wishlistItems, removeFromWishlist } = useWishlist();
-
-  if (wishlistItems.length === 0) return <p>Your wishlist is empty.</p>;
+export default function WishList() {
+  const { wishlistItems, removeFromWishList } = useWishList();
 
   return (
-    <div className="wishlist-page">
-      <h1>My Wishlist</h1>
-      <ul>
-        {wishlistItems.map((item) => (
-          <li key={item.id}>
-            <Link to={`/products/${item.id}`}>{item.name}</Link>
-            <button onClick={() => removeFromWishlist(item.id)}>Remove</button>
-          </li>
-        ))}
-      </ul>
+    <div style={{ padding: 20 }}>
+      <h2>Your Wishlist</h2>
+      {wishlistItems.length === 0 ? (
+        <p>No items in your wishlist yet.</p>
+      ) : (
+        <ul>
+          {wishlistItems.map((item) => (
+            <li key={item.id}>
+              {item.name} - ${item.price} 
+              <button onClick={() => removeFromWishList(item.id)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
-};
-
-export default Wishlist;
+}

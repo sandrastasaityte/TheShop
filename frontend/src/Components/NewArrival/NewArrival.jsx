@@ -42,6 +42,11 @@ const NewArrival = () => {
               <span className="before">{product.before}</span>
               <span className="current">{product.current}</span>
             </p>
+             <div className="new-product-buttons">
+            <button className="new-add-to-cart-btn" onClick={() => addToCart({ ...product, quantity: 1, image: product.images[0] })}>
+              Add to Cart
+            </button>
+          </div>
           </div>
         ))}
       </div>
