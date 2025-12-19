@@ -1,79 +1,151 @@
-// src/Components/Navbar/Navbar.jsx
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useRef, useEffect } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { FaShoppingCart, FaHeart } from "react-icons/fa";
+import { useCart } from "../Context/CartContext";
+import { useAuth } from "../Context/AuthContext";
 import "./Navbar.css";
 
 const Navbar = () => {
+  const { cartItems } = useCart();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
   const [openMenu, setOpenMenu] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleDropdown = (menu) => {
-    setOpenMenu(openMenu === menu ? null : menu);
+  const productsRef = useRef(null);
+  const brandsRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        productsRef.current &&
+        !productsRef.current.contains(event.target) &&
+        brandsRef.current &&
+        !brandsRef.current.contains(event.target)
+      ) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggleDropdown = (menu) => setOpenMenu(openMenu === menu ? null : menu);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/"); // redirect to home after logout
   };
 
   return (
     <nav className="navbar">
       <div className="navbar-left">
-        <Link to="/" className="logo">
-          🛍️ The Shop
-        </Link>
+        <NavLink to="/" className="logo">
+          Baltic & Co
+        </NavLink>
       </div>
 
       <div className={`navbar-center ${menuOpen ? "active" : ""}`}>
         <ul className="navbar-menu">
           <li>
-            <Link to="/">Home</Link>
+            <NavLink to="/">Home</NavLink>
           </li>
 
-          <li className="dropdown">
-            <button onClick={() => handleDropdown("products")}>
-              Products
-            </button>
-            {openMenu === "products" && (
-              <ul className="dropdown-menu">
-                <li><Link to="/products/tshirts">T-Shirts</Link></li>
-                <li><Link to="/products/sweaters">Sweaters</Link></li>
-                <li><Link to="/products/shoes">Shoes</Link></li>
-                <li><Link to="/products/accessories">Accessories</Link></li>
-              </ul>
-            )}
-          </li>
-
-          <li>
-            <Link to="/sale">Sale</Link>
-          </li>
-
-          <li className="dropdown">
-            <button onClick={() => handleDropdown("brands")}>
-              Brands
-            </button>
-            {openMenu === "brands" && (
-              <ul className="dropdown-menu">
-                <li><Link to="/brands/dolce-gabbana">Dolce & Gabbana</Link></li>
-                <li><Link to="/brands/louis-vuitton">Louis Vuitton</Link></li>
-                <li><Link to="/brands/versace">Versace</Link></li>
-                <li><Link to="/brands/dior">Dior</Link></li>
-              </ul>
-            )}
+          <li className="dropdown" ref={productsRef}>
+            <span onClick={() => toggleDropdown("products")}>Products</span>
+            <ul
+              className={`dropdown-menu ${
+                openMenu === "products" ? "show" : ""
+              }`}
+            >
+              <li>
+                <NavLink to="/products/tshirts">T-Shirts</NavLink>
+              </li>
+              <li>
+                <NavLink to="/products/sweaters">Sweaters</NavLink>
+              </li>
+              <li>
+                <NavLink to="/products/shoes">Shoes</NavLink>
+              </li>
+              <li>
+                <NavLink to="/products/accessories">Accessories</NavLink>
+              </li>
+            </ul>
           </li>
 
           <li>
-            <Link to="/about">About</Link>
+            <NavLink to="/sale">Sale</NavLink>
+          </li>
+
+          <li className="dropdown" ref={brandsRef}>
+            <span onClick={() => toggleDropdown("brands")}>Brands</span>
+            <ul
+              className={`dropdown-menu ${openMenu === "brands" ? "show" : ""}`}
+            >
+              <li>
+                <NavLink to="/brands/dolce-gabbana">Dolce & Gabbana</NavLink>
+              </li>
+              <li>
+                <NavLink to="/brands/louis-vuitton">Louis Vuitton</NavLink>
+              </li>
+              <li>
+                <NavLink to="/brands/versace">Versace</NavLink>
+              </li>
+              <li>
+                <NavLink to="/brands/dior">Dior</NavLink>
+              </li>
+            </ul>
           </li>
 
           <li>
-            <Link to="/contact">Contact</Link>
+            <NavLink to="/about">About</NavLink>
+          </li>
+          <li>
+            <NavLink to="/contact">Contact</NavLink>
           </li>
         </ul>
       </div>
 
       <div className="navbar-right">
-        <button>Cart</button>
-        <button>Wishlist</button>
+        {/* Cart Icon */}
+        <NavLink to="/cart" className="icon-btn cart-btn">
+          <FaShoppingCart size={20} />
+          {cartItems.length > 0 && (
+            <span className="cart-count">{cartItems.length}</span>
+          )}
+        </NavLink>
+
+        {/* Wishlist Icon */}
+        <NavLink to="/wishlist" className="icon-btn wishlist-btn">
+          <FaHeart size={20} />
+        </NavLink>
+
+        {/* Auth buttons */}
+        {user ? (
+          <div className="navbar-user-wrapper">
+            <div className="user-avatar">
+              {user.name
+                ? user.name.charAt(0).toUpperCase()
+                : user.email.charAt(0).toUpperCase()}
+            </div>
+            <span className="navbar-user">
+              {user.name ? user.name : user.email}
+            </span>
+            <button onClick={handleLogout} className="login-btn logout-btn">
+              Logout
+            </button>
+          </div>
+        ) : (
+          <NavLink to="/auth" className="login-btn">
+            Login / Signup
+          </NavLink>
+        )}
+
+        {/* Mobile menu toggle */}
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
           ☰
         </button>
-        <Link to="/login" className="login-btn">Login</Link>
       </div>
     </nav>
   );

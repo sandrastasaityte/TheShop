@@ -1,14 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import blogs from './BlogData';
 import './Blog.css';
-import blog_01 from '../../assets/blog_01.jpg';
-import blog_02 from '../../assets/blog_02.jpg';
-import blog_03 from '../../assets/blog_03.jpg';
-
-const blogs = [
-  { id: 1, category: "Hoodie", title: "What is easier knitting or crocheting?", img: blog_01, link: "" },
-  { id: 2, category: "Jacket", title: "Top 5 winter jacket trends", img: blog_02, link: "" },
-  { id: 3, category: "Shoes", title: "How to style sneakers in 2025", img: blog_03, link: "" },
-];
 
 const Blog = () => {
   return (
@@ -21,18 +14,17 @@ const Blog = () => {
         {blogs.map(blog => (
           <div className="blog-item" key={blog.id}>
             <div className="blog-thumbnail">
-              <a href={blog.link}>
+              <Link to={`/blog/${blog.id}`}>
                 <img src={blog.img} alt={blog.title} />
-              </a>
+              </Link>
             </div>
             <div className="blog-info">
-              <a href={blog.link} className="blog-category">{blog.category}</a>
+              <span className="blog-category">{blog.category}</span>
               <h3 className="blog-title-item">
-                <a href={blog.link}>{blog.title}</a>
+                <Link to={`/blog/${blog.id}`}>{blog.title}</Link>
               </h3>
-             
             </div>
-            <a href="" className="blog-read-more">Read More →</a>
+            <Link to={`/blog/${blog.id}`} className="blog-read-more">Read More →</Link>
           </div>
         ))}
       </div>

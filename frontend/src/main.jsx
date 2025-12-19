@@ -1,13 +1,17 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import "./index.css";
+import { AuthProvider } from "./Components/Context/AuthContext";
+import { CartProvider } from "./Components/Context/CartContext";
+import { WishlistProvider } from "./Components/Context/WishListContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-        <BrowserRouter>
+  <BrowserRouter>
+    <AuthProvider>
+      <CartProvider>
+        <WishlistProvider>
           <App />
-        </BrowserRouter> 
-  </React.StrictMode>
+        </WishlistProvider>
+      </CartProvider>
+    </AuthProvider>
+  </BrowserRouter>
 );

@@ -1,0 +1,129 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import './Blog.css';
+import blog_01 from '../../assets/blog_01.jpg';
+import blog_02 from '../../assets/blog_02.jpg';
+import blog_03 from '../../assets/blog_03.jpg';
+
+const blogs = [
+  { 
+    id: 1, 
+    category: "Hoodie", 
+    title: "What is easier knitting or crocheting?", 
+    img: blog_01, 
+    content: `
+The question of whether knitting or crocheting is easier depends on your perspective, goals, and personal coordination.
+
+1. Tools & Technique
+- Knitting uses two needles and looping yarn across both. This can feel tricky at first.
+- Crocheting uses one hook and pulls yarn through loops one at a time. Many beginners find this easier.
+
+2. Learning Curve
+- Knitting: harder to start, mistakes can unravel many stitches.
+- Crocheting: easier for beginners, mistakes simpler to fix.
+
+3. Speed
+- Knitting: faster for large, flexible fabrics like sweaters.
+- Crocheting: slower for large projects, great for small items, lace, and 3D shapes.
+
+4. Fabric & Use
+- Knitting: smooth, stretchy fabric, ideal for clothing.
+- Crocheting: thicker, textured fabric, ideal for blankets, hats, decorative items.
+
+5. Portability
+- Knitting: two needles can be awkward.
+- Crocheting: one hook, easy to carry around.
+
+Summary:
+- Easier to start: Crocheting
+- Better for clothing/stretch: Knitting
+- Faster for experienced crafters: Knitting
+- Easier to fix mistakes: Crocheting
+`
+  },
+  { 
+    id: 2, 
+    category: "Jacket", 
+    title: "Top 5 Winter Jacket Trends", 
+    img: blog_02, 
+    content: `
+Looking for a stylish winter jacket this year? Here are the top 5 trends for 2025:
+
+1. Oversized Coats
+- Big, cozy, and perfect for layering. Think roomy wool coats and puffer jackets.
+
+2. Bold Colors
+- Vibrant reds, greens, and blues are taking over neutral tones.
+
+3. Faux Fur & Shearling
+- Jackets with faux fur collars or full shearling textures are both warm and trendy.
+
+4. Quilted Jackets
+- Lightweight but insulated jackets with quilted patterns are in high demand.
+
+5. Tech & Waterproof Materials
+- Functional jackets that resist rain and snow, but still look fashionable.
+
+Pair these jackets with boots and scarves for a complete winter look.
+`
+  },
+  { 
+    id: 3, 
+    category: "Shoes", 
+    title: "How to Style Sneakers in 2025", 
+    img: blog_03, 
+    content: `
+Sneakers are no longer just for casual wear—they're a fashion statement. Here are some styling tips for 2025:
+
+1. Sneakers with Suits
+- White or neutral sneakers look modern when paired with tailored suits.
+
+2. Chunky Sneakers
+- Big, bold sneakers are still in trend. Great for streetwear looks.
+
+3. Monochrome Outfits
+- Pair sneakers with matching or neutral-colored outfits for a sleek appearance.
+
+4. Dresses & Skirts
+- Women's fashion: sneakers under midi skirts or flowy dresses for a casual chic vibe.
+
+5. Accessorize
+- Socks, ankle bracelets, or patterned laces can give your sneakers a personal touch.
+
+Sneakers are versatile—experiment and find what suits your style best.
+`
+  }
+];
+
+export default blogs;
+
+const Blog = () => {
+  return (
+    <div className='blog-container'>
+      <div className="blog-heading">
+        <h2 className="blog-title">From the Blog</h2>
+      </div>
+
+      <div className="blog-grid">
+        {blogs.map(blog => (
+          <div className="blog-item" key={blog.id}>
+            <div className="blog-thumbnail">
+              <Link to={`/blog/${blog.id}`}>
+                <img src={blog.img} alt={blog.title} />
+              </Link>
+            </div>
+            <div className="blog-info">
+              <span className="blog-category">{blog.category}</span>
+              <h3 className="blog-title-item">
+                <Link to={`/blog/${blog.id}`}>{blog.title}</Link>
+              </h3>
+            </div>
+            <Link to={`/blog/${blog.id}`} className="blog-read-more">Read More →</Link>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export { Blog };

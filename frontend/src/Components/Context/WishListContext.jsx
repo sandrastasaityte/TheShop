@@ -1,18 +1,36 @@
+// src/Components/Context/WishListContext.jsx
 import React, { createContext, useContext, useState } from "react";
 
-const WishListContext = createContext();
-export const useWishList = () => useContext(WishListContext);
+const WishlistContext = createContext();
 
-export const WishListProvider = ({ children }) => {
+export const useWishlist = () => useContext(WishlistContext);
+
+export const WishlistProvider = ({ children }) => {
   const [wishlistItems, setWishlistItems] = useState([]);
 
-  const addToWishList = (item) => setWishlistItems((prev) => [...prev, item]);
-  const removeFromWishList = (id) =>
-    setWishlistItems((prev) => prev.filter((i) => i.id !== id));
+  // Add item to wishlist
+  const addToWishlist = (product) => {
+    setWishlistItems((prev) => {
+      if (!prev.find((item) => item.id === product.id)) {
+        return [...prev, product];
+      }
+      return prev;
+    });
+  };
+
+  // Remove item from wishlist
+  const removeFromWishlist = (productId) => {
+    setWishlistItems((prev) => prev.filter((item) => item.id !== productId));
+  };
+
+  // Clear wishlist
+  const clearWishlist = () => setWishlistItems([]);
 
   return (
-    <WishListContext.Provider value={{ wishlistItems, addToWishList, removeFromWishList }}>
+    <WishlistContext.Provider
+      value={{ wishlistItems, addToWishlist, removeFromWishlist, clearWishlist }}
+    >
       {children}
-    </WishListContext.Provider>
+    </WishlistContext.Provider>
   );
 };

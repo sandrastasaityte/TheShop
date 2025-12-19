@@ -1,80 +1,85 @@
 import React from "react";
 import { useCart } from "../Context/CartContext";
-import "./Cart.css";
-import product_01 from "../../assets/product_01.jpg";
+import { useNavigate } from "react-router-dom";
+import './Cart.css';
 
-const Cart = ({ pageMode = false }) => {
-  const { cartItems, removeFromCart, cartOpen, toggleCart } = useCart();
+const Cart = () => {
+  const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
+  const navigate = useNavigate();
 
-  const increaseQuantity = (id) => {
-    console.log("Increase quantity for", id);
+  const totalCartValue = cartItems.reduce((acc, item) => {
+    const price = item.current || 0;
+    const quantity = item.quantity || 0;
+    return acc + price * quantity;
+  }, 0);
+
+  const handlePlaceOrder = () => {
+    if (cartItems.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    navigate("/checkout");
   };
-
-  const decreaseQuantity = (id) => {
-    console.log("Decrease quantity for", id);
-  };
-
-  const totalPrice = cartItems.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0
-  );
 
   return (
-    <div className={`cart-menu ${pageMode ? "page" : ""} ${cartOpen ? "open" : ""}`}>
-      <div className="cart-wrap">
-        {!pageMode && (
-          <button className="cart-close-trigger" onClick={toggleCart}>
-            <i className="ri-close-line"></i>
-          </button>
-        )}
+    <div className="cart-container">
+      <h2>Your Cart</h2>
 
-        <div className="cart-scroll-outer">
-          <div className="cart-header">
-            <h2>Shopping Cart</h2>
-          </div>
+      {cartItems.length === 0 ? (
+        <p className="empty-cart">No items in cart</p>
+      ) : (
+        <div className="cart-items-wrapper">
+          {cartItems.map((item) => {
+            const price = item.current || 0;
+            const quantity = item.quantity || 0;
+            const total = price * quantity;
 
-          <div className="cart-body">
-            {cartItems.length === 0 ? (
-              <p className="cart-empty">Your cart is empty.</p>
-            ) : (
-              <ul className="cart-product-list">
-                {cartItems.map((item) => (
-                  <li key={item.id} className="cart-item">
-                    <div className="cart-grouping">
-                      <div className="cart-thumbnail">
-                        <img src={item.image || product_01} alt={item.name} />
-                      </div>
-                      <div className="cart-details">
-                        <h4>{item.name}</h4>
-                        <div className="cart-variants">
-                          <span>Color: {item.color}</span>
-                          <span>Size: {item.size}</span>
-                        </div>
-                        <div className="cart-price">${item.price}</div>
-                        <div className="cart-quantity">
-                          <button onClick={() => decreaseQuantity(item.id)}>-</button>
-                          <input type="text" value={item.quantity} readOnly />
-                          <button onClick={() => increaseQuantity(item.id)}>+</button>
-                        </div>
-                        <button
-                          className="cart-item-remove"
-                          onClick={() => removeFromCart(item.id)}
-                        >
-                          <i className="ri-close-line"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+            return (
+              <div key={item.id} className="cart-item">
+                <div className="cart-item-image">
+                  <img src={item.images[0]} alt={item.title} />
+                </div>
 
-          <div className="cart-footer">
-            <h3>Total: ${totalPrice.toFixed(2)}</h3>
-            <button className="checkout-btn">Proceed to Checkout</button>
-          </div>
+                <div className="cart-item-info">
+                  <p className="cart-item-title">{item.title}</p>
+                  <p>Price: ${price.toFixed(2)}</p>
+
+                  {/* Quantity Selector */}
+                  <div className="quantity-control">
+                    <button
+                      onClick={() =>
+                        updateCartItemQuantity(item.id, Math.max(quantity - 1, 1))
+                      }
+                    >
+                      -
+                    </button>
+                    <span>{quantity}</span>
+                    <button
+                      onClick={() =>
+                        updateCartItemQuantity(item.id, quantity + 1)
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <p>Total: ${total.toFixed(2)}</p>
+                </div>
+
+                <button className="remove-btn" onClick={() => removeFromCart(item.id)}>
+                  Remove
+                </button>
+              </div>
+            );
+          })}
         </div>
+      )}
+
+      <div className="cart-footer">
+        <h3>Total: ${totalCartValue.toFixed(2)}</h3>
+        <button className="place-order-btn" onClick={handlePlaceOrder}>
+          Proceed to Checkout
+        </button>
       </div>
     </div>
   );

@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Banner.css';
 import bannerImg from '../../assets/banner.png';
 
-const Banner = () => {
+const Banner = ({ category = "Jacket", text = "Go get it!" }) => {
   return (
     <div className='banner'>
       <div className="banner-wrapper">
@@ -12,7 +13,9 @@ const Banner = () => {
             Get ready <br /> Winter is coming..
           </h3>
           <div className="banner-button">
-            <a href="#" className='banner-primary-btn'>Go get it!</a>
+            <Link to={`/products/${category}`} className='banner-primary-btn'>
+              {text}
+            </Link>
           </div>
         </div>
         <div className="banner-image">

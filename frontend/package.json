@@ -38,6 +38,7 @@
   "description": "It stopped to work when doing payments, carts. frontend",
   "main": "eslint.config.js",
   "devDependencies": {
+    "baseline-browser-mapping": "^2.9.5",
     "jest": "^27.5.1"
   }
 }

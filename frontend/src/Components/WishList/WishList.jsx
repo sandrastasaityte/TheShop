@@ -1,24 +1,55 @@
+// src/Components/WishList/WishList.jsx
 import React from "react";
-import { useWishList } from "../Context/WishListContext";
+import { useWishlist } from "../Context/WishListContext"; // ✅ lowercase 'l'
+import { useCart } from "../Context/CartContext"; // for adding to cart
+import "./WishList.css"; // optional CSS
 
-export default function WishList() {
-  const { wishlistItems, removeFromWishList } = useWishList();
+const WishList = () => {
+  const { wishlistItems, removeFromWishlist } = useWishlist();
+  const { addToCart } = useCart();
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Your Wishlist</h2>
+    <div className="wishlist container">
+      <h2 className="title">Your Wishlist</h2>
+
       {wishlistItems.length === 0 ? (
-        <p>No items in your wishlist yet.</p>
+        <p>Your wishlist is empty.</p>
       ) : (
-        <ul>
+        <div className="wishlist-items">
           {wishlistItems.map((item) => (
-            <li key={item.id}>
-              {item.name} - ${item.price} 
-              <button onClick={() => removeFromWishList(item.id)}>Remove</button>
-            </li>
+            <div className="wishlist-item" key={item.id}>
+              <img
+                src={item.images?.[0]}
+                alt={item.title}
+                className="wishlist-img"
+              />
+
+              <div className="wishlist-info">
+                <h3>{item.title}</h3>
+                <p>${item.current.toFixed(2)}</p>
+
+                <div className="wishlist-buttons">
+                  <button
+                    className="add-cart-btn"
+                    onClick={() => addToCart({ ...item, quantity: 1 })}
+                  >
+                    Add to Cart
+                  </button>
+
+                  <button
+                    className="remove-btn"
+                    onClick={() => removeFromWishlist(item.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
-}
+};
+
+export default WishList;

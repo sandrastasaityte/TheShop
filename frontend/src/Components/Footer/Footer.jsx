@@ -8,8 +8,8 @@ const Footer = () => {
       <div className="footer-container">
         {/* Logo and Service */}
         <div className="footer-logo">
-            <img src="" alt="The Shop Logo" />
-            <h1 className='footer-title'>The Shopper</h1>
+           
+            <h1 className='footer-title'>Baltic & Co</h1>
             <p>Specialised in all types of sweaters and hoodies.</p>
              <div className="footer-social">
             <a href="#"><i className="ri-facebook-line"></i></a>
@@ -48,10 +48,10 @@ const Footer = () => {
         <div className="footer-list-block">
           <h3 className="footer-dot-title">Contact</h3>
           <div className="footer-comp-address-grey-color">
-            <p>4 Coldcotes Avenue <br />Leeds, LS9 6NB</p>
+            <p>29 Korsako g. <br />Siauliai, Lithuania</p>
             <p>
-              <a href="tel:+447857290628">+44 7857 290 628</a><br />
-              <a href="mailto:contact@theshop.com">contact@theshop.com</a>
+              <a href="tel:+447857290628">+370 857 290 628</a><br />
+              <a href="mailto:contact@theshop.com">contact@baltic.com</a>
             </p>
             <p>Weekdays: 6AM to 6PM</p>
           </div>
@@ -60,7 +60,7 @@ const Footer = () => {
 
       {/* Copyright */}
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} The Shopper. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} Baltic & Co. All Rights Reserved.</p>
       </div>
     </div>
   );

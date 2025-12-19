@@ -1,31 +1,31 @@
-// src/Components/Products/Products.jsx
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import "../Products/Products.css";
-import { useCart } from "../Context/CartContext";
+import "./Products.css";
 
-// Demo images
+// Demo product images
 import product_01 from "../../assets/product_01.jpg";
 import product_01b from "../../assets/product_01b.jpg";
+import product_02 from "../../assets/product_02.jpg";
 import product_06 from "../../assets/product_06.jpg";
 import product_06b from "../../assets/product_06b.jpg";
-import product_02 from "../../assets/product_02.jpg";
-import customSize from "../../assets/custom-size.jpg";
 
+// Custom materials
+import material1 from "../../assets/material1.jpg";
+import material2 from "../../assets/material2.jpg";
+import material3 from "../../assets/material3.jpg";
+import material4 from "../../assets/material4.jpg";
+import material5 from "../../assets/material5.jpg";
+
+// Demo reviews images
 import ig_01 from "../../assets/ig_01.jpg";
 import ig_02 from "../../assets/ig_02.jpg";
 import ig_03 from "../../assets/ig_03.jpg";
-import ig_04 from "../../assets/ig_04.jpg";
-import ig_05 from "../../assets/ig_05.jpg";
-
-import { FaFacebookF, FaTwitter, FaWhatsapp } from "react-icons/fa";
 
 const Products = () => {
-  const { category } = useParams(); // Read category from URL
-  const { addToCart = () => {}, toggleCart = () => {} } = useCart() || {};
+  const { category } = useParams();
 
   const product = {
-    name: `Example ${category}`, // Use category dynamically
+    name: `Example ${category}`,
     price: 49.99,
     discount: 10,
     description: `A premium ${category} item. Cozy and stylish.`,
@@ -33,33 +33,27 @@ const Products = () => {
     colors: ["#FF0000", "#00FF00", "#0000FF"],
     sizes: ["S", "M", "L", "XL"],
     images: [product_01, product_01b, product_06, product_06b, product_02],
+    materials: [material1, material2, material3, material4, material5],
   };
 
   const reviews = [
     { id: 1, user: "Alice", rating: 5, comment: "Love it!", img: ig_01 },
     { id: 2, user: "Bob", rating: 4, comment: "Good quality.", img: ig_02 },
     { id: 3, user: "Charlie", rating: 5, comment: "Perfect!", img: ig_03 },
-    { id: 4, user: "Diana", rating: 4, comment: "Nice colors.", img: ig_04 },
-    { id: 5, user: "Ethan", rating: 5, comment: "Will buy more!", img: ig_05 },
   ];
 
   const [mainImage, setMainImage] = useState(product.images[0]);
   const [selectedColor, setSelectedColor] = useState(product.colors[0]);
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState("details");
-  const [popup, setPopup] = useState({
-    share: false,
-    wishlist: false,
-    compare: false,
-    question: false,
-    writeReview: false,
-  });
-  const [reviewRating, setReviewRating] = useState(0);
+  const [activeTab, setActiveTab] = useState("description");
 
   const discountedPrice = (product.price * (1 - product.discount / 100)).toFixed(2);
 
-  const togglePopup = (name) => setPopup({ ...popup, [name]: !popup[name] });
+  const removeMaterial = (index) => {
+    product.materials.splice(index, 1);
+    setMainImage(product.images[0]); // force re-render
+  };
 
   return (
     <div className="product-container">
@@ -76,11 +70,11 @@ const Products = () => {
         {/* Images */}
         <div className="product-images">
           <div className="product-thumbnails">
-            {product.images.map((img, index) => (
+            {product.images.map((img, i) => (
               <img
-                key={index}
+                key={i}
                 src={img}
-                alt={`thumb-${index}`}
+                alt={`thumb-${i}`}
                 className={`product-thumbnail ${mainImage === img ? "active" : ""}`}
                 onClick={() => setMainImage(img)}
               />
@@ -91,10 +85,9 @@ const Products = () => {
           </div>
         </div>
 
-        {/* Product Info */}
+        {/* Info & Tabs */}
         <div className="product-info">
           <h1>{product.name}</h1>
-          <p className="product-description">{product.description}</p>
 
           <div className="product-price-section">
             {product.discount > 0 ? (
@@ -108,7 +101,7 @@ const Products = () => {
             )}
           </div>
 
-          {/* Color & Size */}
+          {/* Colors */}
           <div className="product-colors">
             <span>Color:</span>
             {product.colors.map((color, i) => (
@@ -117,10 +110,11 @@ const Products = () => {
                 className={`product-color-circle ${selectedColor === color ? "selected" : ""}`}
                 style={{ backgroundColor: color }}
                 onClick={() => setSelectedColor(color)}
-              ></span>
+              />
             ))}
           </div>
 
+          {/* Sizes */}
           <div className="product-sizes">
             <span>Size:</span>
             {product.sizes.map((size, i) => (
@@ -142,6 +136,7 @@ const Products = () => {
             <button onClick={() => setQuantity(qty => qty + 1)}>+</button>
           </div>
 
+          {/* Stock */}
           <div className="product-stock">
             <span>Status: </span>
             <span className={product.inStock ? "in-stock" : "out-of-stock"}>
@@ -149,27 +144,60 @@ const Products = () => {
             </span>
           </div>
 
-          {/* Actions */}
+          {/* Action Buttons (No context) */}
           <div className="product-action-buttons">
-            <button onClick={() => { addToCart({ ...product, quantity }); toggleCart(); }}>
+            <button className="add-to-cart" onClick={() => alert("Added to cart (demo)")}>
               Add to Cart
             </button>
-            <button onClick={() => addToCart({ ...product, quantity })}>Buy Now</button>
+            <button className="buy-now" onClick={() => alert("Buy Now (demo)")}>
+              Buy Now
+            </button>
           </div>
 
-          {/* Popups buttons */}
-          <div className="product-controls">
-            <button onClick={() => togglePopup("wishlist")}>Wishlist</button>
-            <button onClick={() => togglePopup("compare")}>Compare</button>
-            <button onClick={() => togglePopup("share")}>Share</button>
-            <button onClick={() => togglePopup("question")}>Ask Question</button>
+          {/* Tabs */}
+          <div className="product-tabs">
+            <button className={activeTab === "description" ? "active" : ""} onClick={() => setActiveTab("description")}>
+              Description
+            </button>
+            <button className={activeTab === "materials" ? "active" : ""} onClick={() => setActiveTab("materials")}>
+              Materials
+            </button>
+            <button className={activeTab === "reviews" ? "active" : ""} onClick={() => setActiveTab("reviews")}>
+              Reviews
+            </button>
           </div>
-        </div>
 
-        {/* Custom Sizes */}
-        <div className="product-custom">
-          <h3>Custom Sizes</h3>
-          <img src={customSize} alt="Custom sizes guide" />
+          <div className="product-tab-content">
+            {activeTab === "description" && <p>{product.description}</p>}
+
+            {activeTab === "materials" && (
+              <div className="product-materials">
+                {product.materials.map((mat, i) => (
+                  <div key={i} className="material-item">
+                    <img src={mat} alt={`material-${i}`} />
+                    <button onClick={() => removeMaterial(i)}>✕</button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeTab === "reviews" && (
+              <div className="reviews-tab">
+                {reviews.map(r => (
+                  <div key={r.id} className="review-item">
+                    <div className="review-header">
+                      <img className="review-user-img" src={r.img} alt={r.user} />
+                      <div className="review-user-info">
+                        <strong>{r.user}</strong>
+                        <div className="review-stars">{"★".repeat(r.rating)}</div>
+                      </div>
+                    </div>
+                    <p className="review-comment">{r.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

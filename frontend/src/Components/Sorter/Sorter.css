@@ -1,78 +1,72 @@
+/* Sorter.css */
 .sort-container {
-  width: 100%;
-  margin: 20px 0;
+  margin-bottom: 20px;
   font-family: Arial, sans-serif;
 }
 
 .sort-wrap {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 10px;
 }
 
-.sort-heading-list-tabs {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
 .grey-color {
-  color: #888888;
+  color: #888;
   font-size: 14px;
 }
 
 .sort-wrapper {
   position: relative;
-  cursor: pointer;
 }
 
 .sort-opt-trigger {
+  cursor: pointer;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  user-select: none;
-}
-
-.sort-opt-trigger i {
-  font-size: 16px;
+  background-color: #fff;
 }
 
 .sort-value {
   font-weight: 500;
-  color: #333;
 }
 
-.sort-wrapper ul {
-  display: none;
+.sort-options {
   position: absolute;
-  top: 110%;
+  top: 100%;
   left: 0;
-  background-color: #fff;
+  width: max-content;
+  max-height: 200px; /* Scrollable if many categories */
+  overflow-y: auto;
   border: 1px solid #ccc;
-  border-radius: 4px;
-  list-style: none;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+  z-index: 100;
+  margin-top: 5px;
   padding: 5px 0;
-  width: 100%;
-  z-index: 10;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.sort-wrapper:hover ul {
-  display: block;
+.sort-options li {
+  list-style: none;
 }
 
 .sort-tabbed-trigger {
   display: block;
-  padding: 6px 12px;
-  text-decoration: none;
-  color: #333;
-  transition: 0.2s;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-.sort-tabbed-trigger:hover {
+.sort-tabbed-trigger:hover,
+.sort-tabbed-trigger.active {
   background-color: #f0f0f0;
+  font-weight: 500;
 }
